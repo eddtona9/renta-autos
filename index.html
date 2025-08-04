@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tablas de Colecciones</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div
+      style="
+        text-align: right;
+        padding: 1rem;
+        background-color: #eee;
+        border-bottom: 1px solid #ccc;
+      "
+    >
+      Usuario: <span id="userInfo" style="font-weight: bold"></span> | Rol:
+      <span id="userRole" style="font-style: italic"></span>
+      <button id="logoutButton" style="margin-left: 20px">Cerrar Sesión</button>
+    </div>
+
+    <h1>Tablas de Colecciones</h1>
+
+    <h2>Clientes</h2>
+    <form id="clienteForm">
+      <input type="hidden" id="clienteId" />
+      <input type="number" id="cliente_id_cliente" placeholder="ID" required />
+      <input
+        type="text"
+        id="cliente_apellido"
+        placeholder="Apellido"
+        required
+      />
+      <input type="text" id="cliente_nombre" placeholder="Nombre" required />
+      <input
+        type="text"
+        id="cliente_direccion"
+        placeholder="Dirección"
+        required
+      />
+      <input
+        type="text"
+        id="cliente_nro_documento"
+        placeholder="Nro Documento"
+        required
+      />
+      <input
+        type="text"
+        id="cliente_profesion"
+        placeholder="Profesión"
+        required
+      />
+      <input
+        type="text"
+        id="cliente_nro_licencia"
+        placeholder="Nro Licencia"
+        required
+      />
+      <button type="submit">Guardar</button>
+      <button type="button" id="cancelarEdicionCliente" style="display: none">
+        Cancelar
+      </button>
+    </form>
+    <table id="clientesTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Apellido</th>
+          <th>Nombre</th>
+          <th>Dirección</th>
+          <th>Nro Documento</th>
+          <th>Profesión</th>
+          <th>Nro Licencia</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Alquileres</h2>
+    <form id="alquilerForm">
+      <input type="hidden" id="alquilerId" />
+      <input
+        type="number"
+        id="alquiler_id_alquiler"
+        placeholder="ID Alquiler"
+        required
+      />
+      <input
+        type="number"
+        id="alquiler_id_cliente"
+        placeholder="ID Cliente"
+        required
+      />
+      <input
+        type="number"
+        id="alquiler_id_vehiculo"
+        placeholder="ID Vehículo"
+        required
+      />
+      <input
+        type="date"
+        id="alquiler_fecha_renta"
+        placeholder="Fecha Renta"
+        required
+      />
+      <input
+        type="number"
+        id="alquiler_dias_renta"
+        placeholder="Días Renta"
+        required
+      />
+      <input
+        type="number"
+        id="alquiler_kilometraje_inicio"
+        placeholder="Km Inicio"
+        required
+      />
+      <input type="number" id="alquiler_kilometraje_fin" placeholder="Km Fin" />
+      <select id="alquiler_tanque_lleno" required>
+        <option value="">Tanque Lleno?</option>
+        <option value="true">Sí</option>
+        <option value="false">No</option>
+      </select>
+      <input
+        type="text"
+        id="alquiler_estado_devolucion"
+        placeholder="Estado Devolución"
+      />
+      <button type="submit">Guardar</button>
+      <button type="button" id="cancelarEdicionAlquiler" style="display: none">
+        Cancelar
+      </button>
+    </form>
+    <table id="alquileresTable">
+      <thead>
+        <tr>
+          <th>ID Alquiler</th>
+          <th>ID Cliente</th>
+          <th>ID Vehículo</th>
+          <th>Fecha Renta</th>
+          <th>Días Renta</th>
+          <th>Kilometraje Inicio</th>
+          <th>Kilometraje Fin</th>
+          <th>Tanque Lleno</th>
+          <th>Estado Devolución</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Reparaciones</h2>
+    <form id="reparacionForm">
+      <input type="hidden" id="reparacionId" />
+      <input
+        type="number"
+        id="reparacion_id_reparacion"
+        placeholder="ID Reparación"
+        required
+      />
+      <input
+        type="number"
+        id="reparacion_id_vehiculo"
+        placeholder="ID Vehículo"
+        required
+      />
+      <input type="date" id="reparacion_fecha" placeholder="Fecha" required />
+      <input type="text" id="reparacion_motivo" placeholder="Motivo" required />
+      <input
+        type="number"
+        step="0.01"
+        id="reparacion_costo"
+        placeholder="Costo"
+        required
+      />
+      <input
+        type="number"
+        id="reparacion_dias_fuera_servicio"
+        placeholder="Días Fuera de Servicio"
+        required
+      />
+      <button type="submit">Guardar</button>
+      <button
+        type="button"
+        id="cancelarEdicionReparacion"
+        style="display: none"
+      >
+        Cancelar
+      </button>
+    </form>
+
+    <h3>Consultar Reparaciones (RF04)</h3>
+    <form id="reparacionesSearchForm">
+      <input type="date" id="search_fecha_inicio" />
+      <input type="date" id="search_fecha_fin" />
+      <input
+        type="number"
+        step="0.01"
+        id="search_monto"
+        placeholder="Monto mínimo"
+      />
+      <button type="submit">Buscar</button>
+      <button type="button" id="resetReparaciones">Mostrar Todas</button>
+    </form>
+
+    <table id="reparacionesTable">
+      <thead>
+        <tr>
+          <th>ID Reparación</th>
+          <th>ID Vehículo</th>
+          <th>Fecha</th>
+          <th>Motivo</th>
+          <th>Costo</th>
+          <th>Días Fuera de Servicio</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Reservas</h2>
+    <form id="reservaForm">
+      <input type="hidden" id="reservaId" />
+      <input
+        type="number"
+        id="reserva_id_reserva"
+        placeholder="ID Reserva"
+        required
+      />
+      <input
+        type="number"
+        id="reserva_id_cliente"
+        placeholder="ID Cliente"
+        required
+      />
+      <input
+        type="number"
+        id="reserva_id_vehiculo"
+        placeholder="ID Vehículo"
+        required
+      />
+      <input
+        type="date"
+        id="reserva_fecha_reserva"
+        placeholder="Fecha Reserva"
+        required
+      />
+      <input
+        type="number"
+        id="reserva_dias_renta"
+        placeholder="Días Renta"
+        required
+      />
+      <input
+        type="text"
+        id="reserva_estado_reserva"
+        placeholder="Estado Reserva"
+        required
+      />
+      <button type="submit">Guardar</button>
+      <button type="button" id="cancelarEdicionReserva" style="display: none">
+        Cancelar
+      </button>
+    </form>
+    <table id="reservasTable">
+      <thead>
+        <tr>
+          <th>ID Reserva</th>
+          <th>ID Cliente</th>
+          <th>ID Vehículo</th>
+          <th>Fecha Reserva</th>
+          <th>Días Renta</th>
+          <th>Estado Reserva</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Vehículos</h2>
+    <form id="vehiculoForm">
+      <input type="hidden" id="vehiculoId" />
+      <input
+        type="number"
+        id="vehiculo_id_vehiculo"
+        placeholder="ID Vehículo"
+        required
+      />
+      <input type="text" id="vehiculo_codigo" placeholder="Código" required />
+      <input
+        type="text"
+        id="vehiculo_descripcion"
+        placeholder="Descripción"
+        required
+      />
+      <input type="text" id="vehiculo_marca" placeholder="Marca" required />
+      <input type="text" id="vehiculo_modelo" placeholder="Modelo" required />
+      <input type="text" id="vehiculo_estado" placeholder="Estado" required />
+      <button type="submit">Guardar</button>
+      <button type="button" id="cancelarEdicionVehiculo" style="display: none">
+        Cancelar
+      </button>
+    </form>
+
+    <h3>Consultar Vehículos Disponibles (RF07)</h3>
+    <button id="buscarDisponibles">Buscar Disponibles</button>
+    <button id="resetVehiculos">Mostrar Todos</button>
+
+    <table id="vehiculosTable">
+      <thead>
+        <tr>
+          <th>ID Vehículo</th>
+          <th>Código</th>
+          <th>Descripción</th>
+          <th>Marca</th>
+          <th>Modelo</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Vehículos Más Rentados</h3>
+    <button id="consultarMasRentados">Consultar</button>
+    <table id="masRentadosTable">
+      <thead>
+        <tr>
+          <th>ID Vehículo</th>
+          <th>Marca</th>
+          <th>Modelo</th>
+          <th>Veces Rentado</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script src="main.js"></script>
+  </body>
+</html>
